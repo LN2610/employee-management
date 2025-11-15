@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee List</title>
+</head>
+<body>
+
+<form th:action="@{/employees/search}" method="get">
+    <input type="text" name="q" placeholder="Search by name"/>
+    <button type="submit">Search</button>
+</form>
+
+<a th:href="@{/employees/add}">Add New Employee</a>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="emp : ${employees}">
+        <td th:text="${emp.id}"></td>
+        <td th:text="${emp.name}"></td>
+        <td th:text="${emp.email}"></td>
+        <td th:text="${emp.departmentName}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
