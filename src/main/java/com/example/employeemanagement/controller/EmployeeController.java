@@ -5,14 +5,18 @@ import com.example.employeemanagement.model.Department;
 import com.example.employeemanagement.model.Employee;
 import com.example.employeemanagement.repository.DepartmentRepository;
 import com.example.employeemanagement.service.EmployeeService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @RestController
@@ -37,20 +41,41 @@ public class EmployeeController {
     }
 
     @PostMapping
-    public EmployeeDTO add(@RequestBody EmployeeDTO dto) {
+    public ResponseEntity<?> add(
+            @Valid @RequestBody EmployeeDTO dto,
+            BindingResult bindingResult
+    ) {
+        if (bindingResult.hasErrors()) {
+            Map<String, String> errors = new HashMap<>();
+            bindingResult.getFieldErrors().forEach(err ->
+                    errors.put(err.getField(), err.getDefaultMessage())
+            );
+            return ResponseEntity.badRequest().body(errors);
+        }
+
+        // Convert DTO → Entity
         Employee emp = modelMapper.map(dto, Employee.class);
-        if(dto.getDepartmentName() != null) {
+        if (dto.getDepartmentName() != null) {
             Department dept = deptRepo.findByName(dto.getDepartmentName());
+            if (dept == null) {
+                return ResponseEntity
+                        .status(HttpStatus.NOT_FOUND)
+                        .body(Map.of("error", "Department not found"));
+            }
             emp.setDepartment(dept);
         }
+
         Employee saved = employeeService.save(emp);
 
+        // Convert entity → DTO
         EmployeeDTO result = modelMapper.map(saved, EmployeeDTO.class);
-        if(saved.getDepartment() != null) {
+        if (saved.getDepartment() != null) {
             result.setDepartmentName(saved.getDepartment().getName());
         }
-        return result;
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(result);
     }
+
 
     @GetMapping("/search")
     public List<EmployeeDTO> search(@RequestParam(required = false) String name,
