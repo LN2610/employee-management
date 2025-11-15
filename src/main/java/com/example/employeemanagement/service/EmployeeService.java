@@ -17,4 +17,6 @@ public interface EmployeeService {
 
     List<Employee> searchByName(String name);
     List<Employee> searchByDepartment(Department department);
+
+    long getTotalEmployees();
 }

@@ -14,6 +14,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 
 @Controller
@@ -56,9 +57,6 @@ public class EmployeeController {
         return "redirect:/employees/list";
     }
 
-
-
-
     @GetMapping("/search")
     public String searchEmployees(@RequestParam("q") String query, Model model) {
         List<EmployeeDTO> results = employeeService.searchByName(query)
@@ -68,5 +66,12 @@ public class EmployeeController {
         model.addAttribute("employees", results);
         return "employees/list";
     }
+
+    @GetMapping("/count")
+    public Map<String, Long> getTotalEmployees() {
+        long count = employeeService.getTotalEmployees();
+        return Map.of("totalEmployees", count);
+    }
+
 }
 
