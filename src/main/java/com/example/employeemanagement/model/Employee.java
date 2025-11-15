@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 @Table(name = "employee")
 public class Employee {
-
+    //Module 4: JPA Relationships
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -17,7 +17,7 @@ public class Employee {
     private String name;
 
     private String email;
-    private String DepartmentName;
+
     @ManyToOne
     @JoinColumn(name = "department_id")
     private Department department;

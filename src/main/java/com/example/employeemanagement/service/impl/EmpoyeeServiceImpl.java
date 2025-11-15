@@ -1,5 +1,6 @@
 package com.example.employeemanagement.service.impl;
 
+import com.example.employeemanagement.model.Department;
 import com.example.employeemanagement.model.Employee;
 import com.example.employeemanagement.repository.DepartmentRepository;
 import com.example.employeemanagement.repository.EmployeeRepository;
@@ -13,6 +14,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class EmpoyeeServiceImpl implements EmployeeService {
+    //Module 4: Implementing Service Layer
     private final EmployeeRepository employeeRepository;
     private final DepartmentRepository departmentRepository;
     private final UtilityService utilityService;
@@ -37,5 +39,14 @@ public class EmpoyeeServiceImpl implements EmployeeService {
     @Override
     public void delete(Long id) {
         employeeRepository.deleteById(id);
+    }
+
+    @Override
+    public List<Employee> searchByName(String name) {
+        return employeeRepository.findByNameContainingIgnoreCase(name);
+    }
+    @Override
+    public List<Employee> searchByDepartment(Department department){
+        return employeeRepository.findByDepartment(department);
     }
 }
