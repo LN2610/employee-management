@@ -8,20 +8,30 @@
 <form th:action="@{/employees/add}" th:object="${employee}" method="post">
     <div>
         <label>Name:</label>
-        <input type="text" th:field="*{name}" />
-        <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        <input type="text" th:field="*{name}" required/>
     </div>
+
     <div>
         <label>Email:</label>
-        <input type="email" th:field="*{email}" />
-        <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        <input type="email" th:field="*{email}" required/>
     </div>
+
     <div>
         <label>Department:</label>
-        <input type="text" th:field="*{departmentName}" />
+        <select th:field="*{departmentId}">
+            <option value="" disabled selected>-- Select Department --</option>
+            <option th:each="dept : ${departments}"
+                    th:value="${dept.id}"
+                    th:text="${dept.name}">
+            </option>
+        </select>
+
+
     </div>
-    <button type="submit">Save</button>
+
+    <button type="submit">Add Employee</button>
 </form>
+
 
 <a th:href="@{/employees/list}">Back to List</a>
 </body>

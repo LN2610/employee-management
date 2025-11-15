@@ -7,14 +7,16 @@ import com.example.employeemanagement.repository.EmployeeRepository;
 import com.example.employeemanagement.service.EmployeeService;
 import com.example.employeemanagement.service.UtilityService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class EmpoyeeServiceImpl implements EmployeeService {
-    //Module 4: Implementing Service Layer
+
     private final EmployeeRepository employeeRepository;
     private final DepartmentRepository departmentRepository;
     private final UtilityService utilityService;
@@ -23,6 +25,7 @@ public class EmpoyeeServiceImpl implements EmployeeService {
     @Override
     public Employee save(Employee e) {
         e.setName(utilityService.formatEmployeeName(e.getName()));
+        log.info("Saving employee {}", e.getName());
         return employeeRepository.save(e);
     }
 
@@ -38,6 +41,7 @@ public class EmpoyeeServiceImpl implements EmployeeService {
 
     @Override
     public void delete(Long id) {
+        log.info("Deleting employee {}", id);
         employeeRepository.deleteById(id);
     }
 

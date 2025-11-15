@@ -1,7 +1,9 @@
 package com.example.employeemanagement.controller;
 
 import com.example.employeemanagement.dto.EmployeeDTO;
+import com.example.employeemanagement.model.Department;
 import com.example.employeemanagement.model.Employee;
+import com.example.employeemanagement.repository.DepartmentRepository;
 import com.example.employeemanagement.service.EmployeeService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +23,7 @@ public class EmployeeController {
 
     private final EmployeeService employeeService;
     private final ModelMapper modelMapper;
+    private final DepartmentRepository departmentRepository;
 
     @GetMapping("/list")
     public String listEmployees(Model model) {
@@ -35,18 +38,26 @@ public class EmployeeController {
     @GetMapping("/add")
     public String showAddForm(Model model) {
         model.addAttribute("employee", new EmployeeDTO());
+        model.addAttribute("departments", departmentRepository.findAll());
         return "employees/add";
     }
 
     @PostMapping("/add")
-    public String addEmployee(@Valid @ModelAttribute("employee") EmployeeDTO dto,
-                              BindingResult result, Model model) {
-        if(result.hasErrors()) return "employees/add";
-
+    public String addEmployee(@ModelAttribute EmployeeDTO dto) {
         Employee emp = modelMapper.map(dto, Employee.class);
+
+        if (dto.getDepartmentId() != null) {
+            Department dept = departmentRepository.findById(dto.getDepartmentId())
+                    .orElseThrow(() -> new RuntimeException("Department not found"));
+            emp.setDepartment(dept);
+        }
+
         employeeService.save(emp);
         return "redirect:/employees/list";
     }
+
+
+
 
     @GetMapping("/search")
     public String searchEmployees(@RequestParam("q") String query, Model model) {
