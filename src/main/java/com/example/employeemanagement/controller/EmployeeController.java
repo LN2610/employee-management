@@ -75,6 +75,14 @@ public class EmployeeController {
         long count = employeeService.getTotalEmployees();
         return Map.of("totalEmployees", count);
     }
-
+    @GetMapping("/statistics")
+    public String showStatistics(Model model) {
+        long totalEmployees = employeeService.countTotalEmployees();
+        List<Object[]> departmentStats = employeeService.getEmployeeCountByDepartment();
+    
+        model.addAttribute("totalEmployees", totalEmployees);
+        model.addAttribute("departmentStats", departmentStats);
+        return "employees/statistics";
+}
 }
 

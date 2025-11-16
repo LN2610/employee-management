@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Statistics</title>
+</head>
+<body>
+    <h1>Employee Statistics</h1>
+    
+    <div class="stat-box">
+        <h2>Total Employees: <span th:text="${totalEmployees}"></span></h2>
+    </div>
+    
+    <h2>Employees by Department</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Department</th>
+                <th>Number of Employees</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="stat : ${departmentStats}">
+                <td th:text="${stat[0]}"></td>
+                <td th:text="${stat[1]}"></td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <a href="/employees/list" class="btn">Back to List</a>
+</body>
+</html>

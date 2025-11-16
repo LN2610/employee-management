@@ -26,7 +26,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**", "/login", "/register", "/css/**", "/js/**", "/").permitAll()
                 .requestMatchers("/employees/add/**").hasRole("ADMIN")
-                .requestMatchers("/employees/list", "/employees/search", "/employees/count").permitAll()
+                .requestMatchers("/employees/list", "/employees/search", "/employees/count", "/employees/statistics").permitAll()
                 .requestMatchers("/employees/**").permitAll()
                 .anyRequest().authenticated()
             )

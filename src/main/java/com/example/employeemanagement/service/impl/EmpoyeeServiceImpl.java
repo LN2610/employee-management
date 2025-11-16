@@ -60,4 +60,14 @@ public class EmpoyeeServiceImpl implements EmployeeService {
     public long getTotalEmployees() {
         return employeeRepository.count();
     }
+
+    @Override
+    public long countTotalEmployees() {
+        return employeeRepository.countTotalEmployees();
+    }
+
+    @Override
+    public List<Object[]> getEmployeeCountByDepartment(){
+        return employeeRepository.countEmployeesByDepartment();
+    }
 }

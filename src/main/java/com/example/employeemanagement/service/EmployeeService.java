@@ -19,4 +19,7 @@ public interface EmployeeService {
     List<Employee> searchByDepartment(Department department);
 
     long getTotalEmployees();
+
+    long countTotalEmployees();
+    List<Object[]> getEmployeeCountByDepartment();
 }
