@@ -3,33 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <title>Employee List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .user-info {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #667eea;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        button, .btn {
+            padding: 8px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        button:hover, .btn:hover {
+            background: #5568d3;
+        }
+        .logout-btn {
+            background: #dc3545;
+        }
+        .logout-btn:hover {
+            background: #c82333;
+        }
+        .admin-only {
+            display: none;
+        }
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+    </style>
 </head>
 <body>
+    <div class="header">
+        <h2>Employee Management</h2>
+        <div class="user-info">
+            <span>Welcome, <strong id="username"></strong> (<span id="role"></span>)</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
 
-<form th:action="@{/employees/search}" method="get">
-    <input type="text" name="q" placeholder="Search by name"/>
-    <button type="submit">Search</button>
-</form>
+    <form th:action="@{/employees/search}" method="get">
+        <input type="text" name="q" placeholder="Search by name"/>
+        <button type="submit">Search</button>
+    </form>
 
-<a th:href="@{/employees/add}">Add New Employee</a>
+    <a th:href="@{/employees/add}" class="btn admin-only" id="addBtn">Add New Employee</a>
 
-<table border="1">
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Department</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="emp : ${employees}">
-        <td th:text="${emp.id}"></td>
-        <td th:text="${emp.name}"></td>
-        <td th:text="${emp.email}"></td>
-        <td th:text="${emp.departmentName}"></td>
-    </tr>
-    </tbody>
-</table>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th class="admin-only" id="actionHeader">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="emp : ${employees}">
+            <td th:text="${emp.id}"></td>
+            <td th:text="${emp.name}"></td>
+            <td th:text="${emp.email}"></td>
+            <td th:text="${emp.departmentName}"></td>
+            <td class="admin-only action-cell">
+                <a th:href="@{/employees/edit/{id}(id=${emp.id})}" class="btn">Edit</a>
+                <a th:href="@{/employees/delete/{id}(id=${emp.id})}" 
+                   class="btn logout-btn" 
+                   onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <script>
+        // Check token khi load trang
+        const token = localStorage.getItem('token');
+        const role = localStorage.getItem('role');
+        const username = localStorage.getItem('username');
+
+        // Nếu không có token, redirect về login
+        if (!token) {
+            window.location.href = '/login';
+        } else {
+            // Hiển thị thông tin user
+            document.getElementById('username').textContent = username || 'User';
+            document.getElementById('role').textContent = role || 'USER';
+
+            // Nếu là ADMIN, hiển thị các nút CRUD
+            if (role === 'ADMIN') {
+                document.querySelectorAll('.admin-only').forEach(el => {
+                    el.style.display = el.tagName === 'TH' || el.tagName === 'TD' ? 'table-cell' : 'inline-block';
+                });
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('role');
+            localStorage.removeItem('username');
+            window.location.href = '/login';
+        }
+    </script>
 </body>
 </html>

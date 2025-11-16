@@ -8,6 +8,7 @@ import com.example.employeemanagement.service.EmployeeService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -36,6 +37,7 @@ public class EmployeeController {
         return "employees/list";
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/add")
     public String showAddForm(Model model) {
         model.addAttribute("employee", new EmployeeDTO());
@@ -43,6 +45,7 @@ public class EmployeeController {
         return "employees/add";
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/add")
     public String addEmployee(@ModelAttribute EmployeeDTO dto) {
         Employee emp = modelMapper.map(dto, Employee.class);
